@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colegio Escolaris - Guía Didáctica Interactiva</title>
+  <!-- Tailwind CSS para diseño moderno -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind Config para usar colores institucionales -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#db6015',
+              yellow: '#f7be00',
+              blue: '#244b5a',
+              red: '#993921',
+              light: '#f0f8ff'
+            }
+          },
+          fontFamily: {
+            sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Biblioteca de iconos Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Transición suave para las diapositivas */
+    .slide-transition {
+      transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+    }
+    .slide-hidden {
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+      transform: scale(0.98);
+    }
+    .slide-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+    /* Estilo barra de progreso */
+    .progress-bar {
+      transition: width 0.3s ease-in-out;
+    }
+    /* Efecto de pulso interactivo */
+    .pulse-glow {
+      box-shadow: 0 0 0 0 rgba(247, 190, 0, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(247, 190, 0, 0.7);
+      }
+      70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(247, 190, 0, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(247, 190, 0, 0);
+      }
+    }
+  </style>
+</head>
+<body class="bg-brand-light font-sans flex items-center justify-center min-h-screen p-2 sm:p-4 md:p-6 select-none overflow-x-hidden">
+
+  <!-- Contenedor Principal (Simula un libro/pantalla de iPad) -->
+  <div class="relative w-full max-w-4xl h-[650px] md:h-[620px] bg-white rounded-3xl shadow-2xl border-4 border-brand-blue flex flex-col justify-between overflow-hidden">
+    
+    <!-- HEADER DE LA GUÍA -->
+    <header class="bg-brand-blue text-white px-6 py-3 flex items-center justify-between border-b-2 border-brand-orange z-10">
+      <div class="flex items-center gap-2">
+        <!-- Logo Escolaris (Isotipo Simulado) -->
+        <div class="bg-brand-orange text-white p-1.5 rounded-lg flex items-center justify-center font-bold text-xs tracking-wider">
+          CE
+        </div>
+        <div>
+          <span class="text-xs font-semibold tracking-wider text-brand-yellow uppercase">Colegio Escolaris</span>
+          <h2 class="text-sm font-bold leading-tight flex items-center gap-1.5">
+            <i data-lucide="beaker" class="w-4 h-4 text-brand-yellow"></i> Ciencias Naturales • 5° Primaria
+          </h2>
+        </div>
+      </div>
+      <!-- Indicador de Progreso Digital -->
+      <div class="flex items-center gap-2">
+        <span class="text-xs text-slate-300 font-medium">Diapositiva <span id="current-slide-num">1</span> de 12</span>
+        <div class="w-24 bg-slate-700 rounded-full h-2 overflow-hidden">
+          <div id="slide-progress" class="bg-brand-yellow h-full progress-bar" style="width: 8.33%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CUERPO DE LAS DIAPOSITIVAS (Área de Contenido) -->
+    <main class="flex-1 relative overflow-y-auto px-6 py-6 md:px-10 md:py-8 flex flex-col justify-center">
+      
+      <!-- ================= DIAPOSITIVA 1: PORTADA ================= -->
+      <div id="slide-0" class="slide-transition slide-active flex flex-col md:flex-row items-center gap-6 justify-center h-full">
+        <div class="w-full md:w-1/2 flex flex-col justify-center space-y-4 text-center md:text-left">
+          <span class="inline-block bg-brand-orange/10 text-brand-orange font-bold text-xs px-3 py-1.5 rounded-full uppercase tracking-wider w-fit mx-auto md:mx-0">
+            Lección 20 • El Método Científico
+          </span>
+          <h1 class="text-3xl md:text-4xl font-extrabold text-brand-blue leading-tight">
+            ¡Tu súper poder para descubrir el universo!
+          </h1>
+          <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+            ¡Hola, científico aventurero! Hoy emprenderemos un emocionante viaje interactivo para aprender a resolver misterios tal como lo hacen los profesionales de la ciencia. ¿Estás listo?
+          </p>
+          <div class="pt-2">
+            <button onclick="goToSlide(1)" class="bg-brand-orange hover:bg-brand-orange/90 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all inline-flex items-center gap-2 transform hover:-translate-y-0.5">
+              Comenzar Aventura <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+        <!-- Ilustración Portada -->
+        <div class="w-full md:w-1/2 flex justify-center items-center">
+          <div class="relative bg-brand-light p-6 rounded-2xl border-2 border-brand-orange/20 max-w-[280px] md:max-w-[320px]">
+            <svg class="w-full h-auto max-h-[180px] md:max-h-[220px]" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="20" width="160" height="160" rx="20" fill="#f0f8ff"/>
+              <path d="M100 45V155" stroke="#244b5a" stroke-width="4" stroke-dasharray="8 8"/>
+              <circle cx="100" cy="110" r="45" fill="#f7be00" fill-opacity="0.2" stroke="#f7be00" stroke-width="3"/>
+              <!-- Beaker -->
+              <path d="M85 85H115" stroke="#244b5a" stroke-width="6" stroke-linecap="round"/>
+              <path d="M90 85V110L75 145H125L110 110V85" stroke="#244b5a" stroke-width="6" stroke-linejoin="round" fill="white"/>
+              <!-- Líquido -->
+              <path d="M78.5 137L90 110H110L121.5 137H78.5Z" fill="#db6015"/>
+              <circle cx="95" cy="120" r="3" fill="white"/>
+              <circle cx="105" cy="125" r="4" fill="white"/>
+              <circle cx="90" cy="130" r="2.5" fill="white"/>
+              <!-- Átomos volando -->
+              <circle cx="50" cy="70" r="8" fill="#db6015"/>
+              <circle cx="150" cy="140" r="12" fill="#244b5a"/>
+              <path d="M140 60L160 80M160 60L140 80" stroke="#993921" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <div class="absolute -top-3 -right-3 bg-brand-yellow text-brand-blue font-bold text-xs py-1 px-2.5 rounded-lg shadow-md uppercase tracking-wider transform rotate-12">
+              ¡Interactivo!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= DIAPOSITIVA 2: OBJETIVOS ================= -->
+      <div id="slide-1" class="slide-transition slide-hidden flex flex-col justify-center h-full space-y-6">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-orange bg-brand-orange/10 px-3 py-1 rounded-full">¿Qué aprenderemos?</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-brand-blue mt-2">Objetivos de Aprendizaje</h2>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+          <!-- Tarjeta Objetivo 1 -->
+          <div class="bg-brand-light p-6 rounded-2xl border-l-8 border-brand-orange shadow-sm flex items-start gap-4 hover:shadow-md transition-all">
+            <div class="bg-brand-orange text-white p-3 rounded-xl flex-shrink-0">
+              <i data-lucide="compass" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-brand-blue text-lg">Entender los Pasos</h3>
+              <p class="text-slate-600 text-sm mt-1 leading-relaxed">
+                Descubrirás el orden lógico que siguen los científicos de todo el mundo para descifrar misterios, desde una pregunta simple hasta una conclusión.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tarjeta Objetivo 2 -->
+          <div class="bg-brand-light p-6 rounded-2xl border-l-8 border-brand-yellow shadow-sm flex items-start gap-4 hover:shadow-md transition-all">
+            <div class="bg-brand-yellow text-brand-blue p-3 rounded-xl flex-shrink-0">
+              <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-brand-blue text-lg">Pensar como Científico</h3>
+              <p class="text-slate-600 text-sm mt-1 leading-relaxed">
+                Aprenderás a aplicar la curiosidad y la experimentación en tu día a día para resolver problemas reales en el hogar y tu escuela.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-center text-sm font-semibold text-brand-blue animate-pulse pt-2">
+          ¡Haz clic en la flecha de la derecha para continuar! ➡️
+        </p>
+      </div>
+
+      <!-- ================= DIAPOSITIVA 3: CONOCIMIENTOS PREVIOS ================= -->
+      <div id="slide-2" class="slide-transition slide-hidden flex flex-col justify-center h-full space-y-4">
+        <div class="text-center mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-orange bg-brand-orange/10 px-3 py-1 rounded-full">Activa tu Mente</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-brand-blue mt-1">¿Alguna vez te has preguntado...?</h2>
+          <p class="text-sm text-slate-600 mt-1">Toca cada pregunta para revelar ideas sorprendentes.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+          <!-- Pregunta 1 -->
+          <button onclick="revealPriorKnowledge(1)" class="bg-white hover:bg-slate-50 border-2 border-brand-orange/20 rounded-2xl p-5 text-center transition-all transform hover:-translate-y-1 shadow-sm flex flex-col items-center justify-between h-48">
+            <div class="bg-brand-orange/10 p-2.5 rounded-full mb-2 text-brand-orange">
+              <i data-lucide="droplet" class="w-6 h-6"></i>
+            </div>
+            <p class="font-bold text-brand-blue text-sm">¿Por qué las hojas de las plantas son verdes?</p>
+            <div id="prior-box-1" class="text-xs text-brand-orange font-bold bg-brand-orange/10 px-2 py-1 rounded-md mt-2">¡Tocar para revelar!</div>
+          </button>
+
+          <!-- Pregunta 2 -->
+          <button onclick="revealPriorKnowledge(2)" class="bg-white hover:bg-slate-50 border-2 border-brand-yellow/30 rounded-2xl p-5 text-center transition-all transform hover:-translate-y-1 shadow-sm flex flex-col items-center justify-between h-48">
+            <div class="bg-brand-yellow/20 p-2.5 rounded-full mb-2 text-brand-orange">
+              <i data-lucide="cookie" class="w-6 h-6"></i>
+            </div>
+            <p class="font-bold text-brand-blue text-sm">¿Por qué la galleta se ablanda en la leche?</p>
+            <div id="prior-box-2" class="text-xs text-brand-orange font-bold bg-brand-orange/10 px-2 py-1 rounded-md mt-2">¡Tocar para revelar!</div>
+          </button>
+
+          <!-- Pregunta 3 -->
+          <button onclick="revealPriorKnowledge(3)" class="bg-white hover:bg-slate-50 border-2 border-brand-blue/20 rounded-2xl p-5 text-center transition-all transform hover:-translate-y-1 shadow-sm flex flex-col items-center justify-between h-48">
+            <div class="bg-brand-blue/10 p-2.5 rounded-full mb-2 text-brand-blue">
+              <i data-lucide="cloud-rain" class="w-6 h-6"></i>
+            </div>
+            <p class="font-bold text-brand-blue text-sm">¿De dónde vienen las gotas de lluvia?</p>
+            <div id="prior-box-3" class="text-xs text-brand-orange font-bold bg-brand-orange/10 px-2 py-1 rounded-md mt-2">¡Tocar para revelar!</div>
+          </button>
+        </div>
+
+        <!-- Modal de Revelación Embebido -->
+        <div id="prior-reveal-modal" class="hidden max-w-xl mx-auto bg-brand-blue text-white rounded-xl p-4 text-center text-sm font-medium border-2 border-brand-yellow shadow-md transition-all">
+          <p id="prior-reveal-text"></p>
+        </div>
+      </div>
+
+      <!-- ================= DIAPOSITIVA 4: PALABRAS CLAVE ================= -->
+      <div id="slide-3" class="slide-transition slide-hidden flex flex-col justify-center h-full space-y-6">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-orange bg-brand-orange/10 px-3 py-1 rounded-full">Diccionario Científico</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-brand-blue mt-1">Conceptos Clave de un Científico</h2>
+          <p class="text-sm text-slate-600">Presiona cada concepto para estudiar su definición.</p>
+        </div>
+
+        <!-- Fichas Interactivas de Conceptos -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+          <!-- Keyword 1 -->
+          <div onclick="selectKeyword(1)" id="key-card-1" class="cursor-pointer border-2 border-slate-200 rounded-2xl p-4 text-center transition-all bg-white shadow-sm hover:border-brand-orange">
+            <div class="w-12 h-12 bg-brand-orange/10 rounded-xl flex items-center justify-center mx-auto text-brand-orange mb-3">
+              <i data-lucide="eye" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-brand-blue text-base">Observación</h3>
+            <p id="key-def-1" class="text-xs text-slate-500 mt-2 transition-all line-clamp-3">Utilizar atentamente nuestros cinco sentidos (vista, olfato, tacto, oído y gusto) para estudiar un hecho o fenómeno.</p>
+          </div>
+
+          <!-- Keyword 2 -->
+          <div onclick="selectKeyword(2)" id="key-card-2" class="cursor-pointer border-2 border-slate-200 rounded-2xl p-4 text-center transition-all bg-white shadow-sm hover:border-brand-yellow">
+            <div class="w-12 h-12 bg-brand-yellow/10 rounded-xl flex items-center justify-center mx-auto text-brand-yellow mb-3">
+              <i data-lucide="lightbulb" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-brand-blue text-base">Hipótesis</h3>
+            <p id="key-def-2" class="text-xs text-slate-500 mt-2 transition-all line-clamp-3">Una idea inteligente u explicación provisional que proponemos para resolver nuestra pregunta. ¡Una predicción educada!</p>
+          </div>
+
+          <!-- Keyword 3 -->
+          <div onclick="selectKeyword(3)" id="key-card-3" class="cursor-pointer border-2 border-slate-200 rounded-2xl p-4 text-center transition-all bg-white shadow-sm hover:border-brand-blue">
+            <div class="w-12 h-12 bg-brand-blue/10 rounded-xl flex items-center justify-center mx-auto text-brand-blue mb-3">
+              <i data-lucide="flask-conical" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-brand-blue text-base">Experimento</h3>
+            <p id="key-def-3" class="text-xs text-slate-500 mt-2 transition-all line-clamp-3">Pruebas prácticas organizadas y controladas para comprobar si nuestra hermosa hipótesis es verdadera o falsa.</p>
+          </div>
+        </div>
+
+        <!-- Caja de Enfoque Activo -->
+        <div id="keyword-focus" class="bg-brand-light border-2 border-brand-orange/20 rounded-xl p-3 text-center text-xs font-semibold text-brand-blue max-w-xl mx-auto">
+          💡 Tip Escolaris: ¡Toca cualquiera de las tarjetas de arriba para ver su importancia estelar!
+        </div>
+      </div>
+
+      <!-- ================= DIAPOSITIVA 5: CONTENIDO PRINCIPAL ================= -->
+      <div id="slide-4" class="slide-transition slide-hidden flex flex-col justify-center h-full space-y-4">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-orange bg-brand-orange/10 px-3 py-1 rounded-full">Guía de Pasos</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-brand-blue mt-1">El Camino de la Ciencia</h2>
+          <p class="text-xs text-slate-600">Presiona cada botón numerado para aprender cada fase del método.</p>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-6 max-w-3xl mx-auto items-center">
+          <!-- Botones de Navegación del Flujo -->
+          <div class="flex md:flex-col gap-2 w-full md:w-1/3 justify-center">
+            <button onclick="showStepInfo(1)" id="step-btn-1" class="flex-1 md:flex-none flex items-center justify-center md:justify-start gap-2.5 px-4 py-2.5 rounded-xl border-2 border-brand-orange bg-brand-orange text-white font-bold transition-all text-sm shadow-sm">
+              <span class="w-6 h-6 rounded-full bg-white text-brand-orange flex items-center justify-center text-xs">1</span>
+              <span class="hidden sm:inline">Observar</span>
+            </button>
+            <button onclick="showStepInfo(2)" id="step-btn-2" class="flex-1 md:flex-none flex items-center justify-center md:justify-start gap-2.5 px-4 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-brand-blue font-semibold transition-all text-sm shadow-sm">
+              <span class="w-6 h-6 rounded-full bg-slate-200 text-brand-blue flex items-center justify-center text-xs">2</span>
+              <span class="hidden sm:inline">Preguntar</span>
+            </button>
+            <button onclick="showStepInfo(3)" id="step-btn-3" class="flex-1 md:flex-none flex items-center justify-center md:justify-start gap-2.5 px-4 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-brand-blue font-semibold transition-all text-sm shadow-sm">
+              <span class="w-6 h-6 rounded-full bg-slate-200 text-brand-blue flex items-center justify-center text-xs">3</span>
+              <span class="hidden sm:inline">Hipótesis</span>
+            </button>
+            <button onclick="showStepInfo(4)" id="step-btn-4" class="flex-1 md:flex-none flex items-center justify-center md:justify-start gap-2.5 px-4 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-brand-blue font-semibold transition-all text-sm shadow-sm">
+              <span class="w-6 h-6 rounded-full bg-slate-200 text-brand-blue flex items-center justify-center text-xs">4</span>
+              <span class="hidden sm:inline">Experimentar</span>
+            </button>
+            <button onclick="showStepInfo(5)" id="step-btn-5" class="flex-1 md:flex-none flex items-center justify-center md:justify-start gap-2.5 px-4 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-brand-blue font-semibold transition-all text-sm shadow-sm">
+              <span class="w-6 h-6 rounded-full bg-slate-200 text-brand-blue flex items-center justify-center text-xs">5</span>
+              <span class="hidden sm:inline">Concluir</span>
+            </button>
+          </div>
+
+          <!-- Panel de Información Dinámica -->
+          <div class="w-full md:w-2/3 bg-brand-light border-2 border-brand-orange/20 rounded-2xl p-5 md:p-6 min-h-[180px] flex flex-col justify-between shadow-inner">
+            <div>
+              <div class="flex items-center gap-2 mb-2 text-brand-orange">
+                <i id="step-icon" data-lucide="eye" class="w-6 h-6"></i>
+                <h3 id="step-title" class="font-extrabold text-brand-blue text-lg">Paso 1: Observar el entorno</h3>
+              </div>
+              <p id="step-desc" class="text-slate-600 text-sm leading-relaxed">
+                Todo comienza cuando miramos a nuestro alrededor y prestamos extrema atención. Notamos algo curioso, asombroso o un problema que nadie ha logrado resolver antes. ¡Tus sentidos son las mejores herramientas de exploración!
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-200 text-xs font-bold text-brand-orange uppercase tracking-widest flex items-center gap-1">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> <span id="step-tip">Dato Pro: ¡Observar no es solo ver, es analizar con curiosidad!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= DIAPOSITIVA 6: EXPLORACIÓN VISUAL (CORREGIDA) ================= -->
+      <div id="slide-5" class="slide-transition slide-hidden flex flex-col justify-center h-full space-y-4">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-orange bg-brand-orange/10 px-3 py-1 rounded-full">Exploración Interactiva</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-brand-blue mt-1">El Laboratorio del Conocimiento</h2>
+          <p class="text-sm text-slate-600">Haz clic sobre los círculos amarillos parpadeantes 🟡 para investigar el equipo científico.</p>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-6 max-w-3xl mx-auto items-center">
+          <!-- Ilustración Central del Lab con Hotspots Adaptables -->
+          <div class="w-full md:w-1/2 flex justify-center">
+            <!-- Contenedor con relación de aspecto cuadrada para amarrar la escala de los botones al SVG -->
+            <div class="relative w-full max-w-[280px] aspect-square bg-brand-light rounded-2xl border-2 border-brand-blue/10 p-2 overflow-hidden flex items-center justify-center">
+              <div class="relative w-full h-full">
+                <!-- SVG Rediseñado y Ultra Preciso -->
+                <svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Fondo -->
+                  <rect x="10" y="10" width="180" height="180" rx="20" fill="#f0f8ff" stroke="#244b5a" stroke-width="2"/>
+                  <!-- Estante de mesa -->
+                  <rect x="20" y="145" width="160" height="8" fill="#244b5a" rx="2"/>
+
+                  <!-- PLANTA (Elemento interactivo 1) -->
+                  <!-- Maceta de barro modernizada -->
+                  <rect x="42" y="115" width="26" height="30" rx="3" fill="#993921"/>
+                  <!-- Hojas Vectoriales en capas -->
+                  <path d="M55 115 C40 100, 45 80, 55 80 C65 80, 70 100, 55 115 Z" fill="#31c48d" opacity="0.9"/>
+                  <path d="M55 115 C65 100, 70 85, 55 70 C40 85, 45 100, 55 115 Z" fill="#10b981"/>
+                  <path d="M55 115 C50 105, 35 95, 55 95 C75 95, 60 105, 55 115 Z" fill="#059669"/>
+
+                  <!-- MICROSCOPIO (Elemento interactivo 2) -->
+                  <!-- Base del microscopio -->
+                  <rect x="85" y="135" width="30" height="10" rx="2" fill="#334155"/>
+                  <!-- Brazo de soporte -->
+                  <path d="M105 135 C105 115, 95 110, 95 100 C95 95, 105 95, 105 100" stroke="#334155" stroke-width="5" stroke-linecap="round" fill="none"/>
+                  <!-- Tubo óptico dorado -->
+                  <rect x="88" y="95" width="8" height="22" rx="1" fill="#f7be00" transform="rotate(-15 88 95)" stroke="#334155" stroke-width="2"/>
+                  <!-- Platina de muestras -->
+                  <line x1="82" y1="123" x2="102" y2="123" stroke="#db6015" stroke-width="3" stroke-linecap="round"/>
+
+                  <!-- CUADERNO DE NOTAS (Elemento interactivo 3) -->
+                  <!-- Portada y Hojas -->
+                  <rect x="132" y="112" width="28" height="33" rx="4" fill="white" stroke="#244b5a" stroke-width="2.5"/>
+                  <!-- Renglones pintados -->
+                  <line x1="138" y1="120" x2="154" y2="120" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="138" y1="126" x2="154" y2="126" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="138" y1="132" x2="150" y2="132" stroke="#db6015" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="138" y1="138" x2="154" y2="138" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+                  <!-- Arpón o espirales del cuaderno -->
+                  <circle cx="132" cy="118" r="2" fill="#f7be00"/>
+                  <circle cx="132" cy="125" r="2" fill="#f7be00"/>
+                  <circle cx="132" cy="132" r="2" fill="#f7be00"/>
+                  <circle cx="132" cy="139" r="2" fill="#f7be00"/>
+                </svg>
+
+                <!-- Hotspots Flotantes (Posicionados mediante porcentajes del lienzo y centrados con transform) -->
+                <!-- Hotspot 1: Sobre la Planta -->
+                <button onclick="exploreLabItem('planta')" class="absolute w-8 h-8 rounded-full bg-brand-yellow text-brand-blue font-extrabold text-sm flex items-center justify-center pulse-glow border-2 border-white focus:outline-none transition-transform active:scale-95 shadow-md" style="left: 27.5%; top: 55%; transform: translate(-50%, -50%); z-index: 20;">
+                  1
+                </button>
+                <!-- Hotspot 2: Sobre el Microscopio -->
+                <button onclick="exploreLabItem('microscopio')" class="absolute w-8 h-8 rounded-full bg-brand-yellow text-brand-blue font-extrabold text-sm flex items-center justify-center pulse-glow border-2 border-white focus:outline-none transition-transform active:scale-95 shadow-md" style="left: 50%; top: 57.5%; transform: translate(-50%, -50%); z-index: 20;">
+                  2
+                </button>
+                <!-- Hotspot 3: Sobre el Cuaderno -->
+                <button onclick="exploreLabItem('cuaderno')" class="absolute w-8 h-8 rounded-full bg-brand-yellow text-brand-blue font-extrabold text-sm flex items-center justify-center pulse-glow border-2 border-white focus:outline-none transition-transform active:scale-95 shadow-md" style="left: 73%; top: 64%; transform: translate(-50%, -50%); z-index: 20;">
+                  3
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Caja de Feedback de Exploración -->
+          <div class="w-full md:w-1/2 bg-white border-2 border-brand-yellow/50 rounded-2xl p-5 shadow-sm text-center md:text-left">
+            <h4 id="explore-title" class="font-extrabold text-brand-blue text-lg flex items-center gap-2 justify-center md:justify-start">
+              <i data-lucide="pointer" class="w-5 h-5 text-brand-orange"></i> ¡Área de exploración!
+            </h4>
+            <p id="explore-desc" class="text-slate-600 text-sm mt-3 leading-relaxed">
+              Toca cualquiera de los números parpadeantes del equipo de laboratorio a la izquierda para analizar qué herramienta representa dentro de una investigación real.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= DIAPOSITIVA 7: ACTIVIDAD DE COMPRENSIÓN ================= -->
+      <div id="slide-6" class="slide-transition slide-hidden flex flex-col justify-center h-full space-y-4">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-orange bg-brand-orange/10 px-3 py-1 rounded-full">Reto de Comprensión</span>
+          <h2 class="text-2xl font-extrabold text-brand-blue mt-1">¿Qué está pasando aquí?</h2>
+          <p class="text-sm text-slate-600">Lee con atención el caso de abajo y elige la opción que consideres correcta.</p>
+        </div>
+
+        <div class="bg-brand-light rounded-2xl p-4 border border-brand-orange/20 max-w-2xl mx-auto text-center">
+          <p class="text-brand-blue font-bold text-sm md:text-base">
+            "Sofía nota que los globos inflados con aire se desinflan rápido en la nevera, pero en la sala caliente de su casa siguen grandes y redondos."
+          </p>
+          <p class="text-xs text-brand-orange font-bold mt-1 uppercase tracking-wider">¿En qué fase del método científico está Sofía?</p>
+        </div>
+
+        <!-- Opciones de Comprensión -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto">
+          <button onclick="checkComprehensionAnswer('A')" id="comp-btn-A" class="bg-white hover:bg-slate-50 border-2 border-slate-200 p-3 rounded-xl font-bold text-xs md:text-sm text-brand-blue transition-all text-center focus:outline-none">
+            A) Experimentación
+          </button>
+          <button onclick="checkComprehensionAnswer('B')" id="comp-btn-B" class="bg-white hover:bg-slate-50 border-2 border-slate-200 p-3 rounded-xl font-bold text-xs md:text-sm text-brand-blue transition-all text-center focus:outline-none">
+            B) Observación
+          </button>
+          <button onclick="checkComprehensionAnswer('C')" id="comp-btn-C" class="bg-white hover:bg-slate-50 border-2 border-slate-200 p-3 rounded-xl font-bold text-xs md:text-sm text-brand-blue transition-all text-center focus:outline-none">
+            C) Conclusión
+          </button>
+        </div>
+
+        <!-- Retroalimentación de Comprensión -->
+        <div id="comp-feedback" class="hidden max-w-xl mx-auto rounded-xl p-3 text-center text-xs font-semibold shadow-sm transition-all border"></div>
+      </div>
+
+      <!-- ================= DIAPOSITIVA 8: JUEGO EDUCATIVO (ORDENAR PASOS) ================= -->
+      <div id="slide-7" class="slide-transition slide-hidden flex flex-col justify-center h-full space-y-3">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-orange bg-brand-orange/10 px-3 py-1 rounded-full">Mini-Juego Didáctico</span>
+          <h2 class="text-2xl font-extrabold text-brand-blue mt-1">¡El Desafío del Científico Ordenado!</h2>
+          <p class="text-xs text-slate-600">Presiona los botones en el orden correcto para reconstruir el método científico (de 1 a 5).</p>
+        </div>
+
+        <!-- Lista Desordenada -->
+        <div class="flex flex-wrap gap-2 justify-center max-w-2xl mx-auto">
+          <button id="order-game-item-Experimento" onclick="playOrderingGame('Experimento')" class="bg-white border-2 border-brand-blue/20 hover:border-brand-orange text-brand-blue font-bold px-3 py-1.5 rounded-xl text-xs md:text-sm transition-all shadow-sm focus:outline-none">
+            🧪 Experimento
+          </button>
+          <button id="order-game-item-Pregunta" onclick="playOrderingGame('Pregunta')" class="bg-white border-2 border-brand-blue/20 hover:border-brand-orange text-brand-blue font-bold px-3 py-1.5 rounded-xl text-xs md:text-sm transition-all shadow-sm focus:outline-none">
+            ❓ Pregunta
+          </button>
+          <button id="order-game-item-Conclusión" onclick="playOrderingGame('Conclusión')" class="bg-white border-2 border-brand-blue/20 hover:border-brand-orange text-brand-blue font-bold px-3 py-1.5 rounded-xl text-xs md:text-sm transition-all shadow-sm focus:outline-none">
+            📝 Conclusión
+          </button>
+          <button id="order-game-item-Observación" onclick="playOrderingGame('Observación')" class="bg-white border-2 border-brand-blue/20 hover:border-brand-orange text-brand-blue font-bold px-3 py-1.5 rounded-xl text-xs md:text-sm transition-all shadow-sm focus:outline-none">
+            👁️ Observación
+          </button>
+          <button id="order-game-item-Hipótesis" onclick="playOrderingGame('Hipótesis')" class="bg-white border-2 border-brand-blue/20 hover:border-brand-orange text-brand-blue font-bold px-3 py-1.5 rounded-xl text-xs md:text-sm transition-all shadow-sm focus:outline-none">
+            💡 Hipótesis
+          </button>
+        </div>
+
+        <!-- Orden del Estudiante -->
+        <div class="bg-brand-light border-2 border-dashed border-brand-orange/30 rounded-2xl p-3 max-w-xl mx-auto w-full text-center">
+          <span class="text-xs text-slate-500 block mb-1.5 uppercase font-extrabold tracking-wider">Tu Secuencia:</span>
+          <div id="student-sequence-container" class="flex justify-center items-center gap-1.5 min-h-[30px] text-xs font-bold">
+            <span class="text-slate-400 italic">¡Presiona los botones de arriba para ordenar!</span>
+          </div>
+        </div>
+
+        <!-- Retroalimentación del juego -->
+        <div id="ordering-game-feedback" class="hidden text-center text-xs font-bold p-2.5 rounded-xl max-w-lg mx-auto border transition-all"></div>
+
+        <!-- Botones de Control del juego -->
+        <div class="flex justify-center gap-2">
+          <button onclick="resetOrderingGame()" class="bg-slate-500 hover:bg-slate-600 text-white font-bold py-1.5 px-4 rounded-lg text-xs transition-all flex items-center gap-1">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reiniciar Juego
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= DIAPOSITIVA 9: APLICACIÓN PRÁCTICA ================= -->
+      <div id="slide-8" class="slide-transition slide-hidden flex flex-col justify-center h-full space-y-4">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-orange bg-brand-orange/10 px-3 py-1 rounded-full">Casos Cotidianos</span>
+          <h2 class="text-2xl font-extrabold text-brand-blue mt-1">El Enigma de la Planta de Mamá</h2>
+          <p class="text-sm text-slate-600">Aplica tus conocimientos científicos en esta situación de la vida diaria.</p>
+        </div>
+
+        <!-- Tarjeta de Escenario Práctico -->
+        <div class="bg-brand-light border border-brand-orange/20 rounded-2xl p-4 max-w-2xl mx-auto flex flex-col md:flex-row gap-4 items-center">
+          <div class="bg-white p-3 rounded-xl border border-brand-orange/10 flex-shrink-0 text-center text-3xl">
+            🪴🥀
+          </div>
+          <div class="text-left">
+            <p class="text-brand-blue text-xs md:text-sm leading-relaxed">
+              La planta de helecho en la cocina de mamá se está marchitando y perdiendo sus bellas hojas, mientras que la planta de helecho que está en la ventana del patio trasero se ve frondosa, verde y muy saludable. Ambos helechos reciben la misma cantidad de agua.
+            </p>
+            <p class="text-brand-orange font-bold text-xs mt-2 uppercase tracking-wide">¿Cuál es la hipótesis más lógica para este misterio?</p>
+          </div>
+        </div>
+
+        <!-- Opciones de Hipótesis -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
+          <button onclick="checkPracticalAnswer(1)" id="practical-btn-1" class="bg-white hover:bg-slate-50 border-2 border-slate-200 p-3 rounded-xl text-xs md:text-sm font-bold text-slate-700 transition-all text-left flex items-start gap-2 focus:outline-none">
+            <span class="bg-brand-orange/10 text-brand-orange w-5 h-5 rounded-full flex items-center justify-center text-xs flex-shrink-0">A</span>
+            La planta de la cocina se marchita porque no le cantamos canciones por las mañanas.
+          </button>
+          <button onclick="checkPracticalAnswer(2)" id="practical-btn-2" class="bg-white hover:bg-slate-50 border-2 border-slate-200 p-3 rounded-xl text-xs md:text-sm font-bold text-slate-700 transition-all text-left flex items-start gap-2 focus:outline-none">
+            <span class="bg-brand-yellow/20 text-brand-orange w-5 h-5 rounded-full flex items-center justify-center text-xs flex-shrink-0">B</span>
+            La planta de la cocina se marchita por falta de luz solar natural, que sí recibe la planta del patio.
+          </button>
+        </div>
+
+        <!-- Retroalimentación Práctica -->
+        <div id="practical-feedback" class="hidden max-w-xl mx-auto rounded-xl p-3 text-center text-xs font-semibold shadow-sm transition-all border"></div>
+      </div>
+
+      <!-- ================= DIAPOSITIVA 10: REPASO FINAL (QUIZ) ================= -->
+      <div id="slide-9" class="slide-transition slide-hidden flex flex-col justify-center h-full space-y-4">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-orange bg-brand-orange/10 px-3 py-1 rounded-full">Examen de Práctica</span>
+          <h2 class="text-2xl font-extrabold text-brand-blue mt-1">Super Repaso Escolaris</h2>
+          <p class="text-xs text-slate-600">Demuestra lo aprendido contestando estas breves preguntas interactivas.</p>
+        </div>
+
+        <!-- Pregunta Activa de Quiz -->
+        <div class="bg-brand-light border-2 border-brand-orange/20 rounded-2xl p-4 max-w-xl mx-auto w-full text-center">
+          <span id="quiz-question-num" class="text-xs text-brand-orange font-bold uppercase tracking-wider block mb-1">Pregunta 1 de 3</span>
+          <p id="quiz-question-text" class="text-brand-blue font-bold text-sm md:text-base leading-snug">Cargando pregunta...</p>
+        </div>
+
+        <!-- Opciones del Quiz -->
+        <div id="quiz-options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-xl mx-auto w-full">
+          <!-- Opciones dinámicas inyectadas por JS -->
+        </div>
+
+        <!-- Panel de Feedback del Quiz -->
+        <div id="quiz-feedback" class="hidden text-center text-xs font-bold p-2.5 rounded-xl max-w-lg mx-auto border transition-all"></div>
+      </div>
+
+      <!-- ================= DIAPOSITIVA 11: METACOGNICIÓN ================= -->
+      <div id="slide-10" class="slide-transition slide-hidden flex flex-col justify-center h-full space-y-4">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-orange bg-brand-orange/10 px-3 py-1 rounded-full">Rincón de Pensamiento</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-brand-blue mt-1">Autoevaluación Consciente</h2>
+          <p class="text-sm text-slate-600">Haz clic sobre cada tarjeta de reflexión para guiar tu aprendizaje diario.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+          <!-- Tarjeta Meta 1 -->
+          <div onclick="toggleReflection(1)" id="meta-card-1" class="cursor-pointer bg-white hover:bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 text-center transition-all shadow-sm flex flex-col justify-between h-36">
+            <h3 class="font-bold text-brand-blue text-sm">🧠 ¿Qué aprendí hoy de nuevo?</h3>
+            <p id="meta-text-1" class="text-xs text-slate-500 font-medium">¡Haz clic para ver el consejo de estudio!</p>
+          </div>
+
+          <!-- Tarjeta Meta 2 -->
+          <div onclick="toggleReflection(2)" id="meta-card-2" class="cursor-pointer bg-white hover:bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 text-center transition-all shadow-sm flex flex-col justify-between h-36">
+            <h3 class="font-bold text-brand-blue text-sm">🌟 ¿En qué situación diaria me servirá esto?</h3>
+            <p id="meta-text-2" class="text-xs text-slate-500 font-medium">¡Haz clic para ver la sugerencia práctica!</p>
+          </div>
+        </div>
+
+        <p class="text-center text-xs font-bold text-brand-orange mt-2 animate-bounce">
+          🏆 ¡Estás a un paso de finalizar tu entrenamiento de hoy!
+        </p>
+      </div>
+
+      <!-- ================= DIAPOSITIVA 12: CIERRE Y RECONOCIMIENTO ================= -->
+      <div id="slide-11" class="slide-transition slide-hidden flex flex-col justify-center items-center h-full space-y-5 text-center">
+        <!-- Confeti Sencillo Canvas para celebrar -->
+        <canvas id="confetti-canvas" class="absolute inset-0 pointer-events-none w-full h-full rounded-2xl z-0"></canvas>
+
+        <div class="z-10 bg-brand-yellow/10 p-4 rounded-full border-2 border-brand-yellow animate-pulse">
+          <i data-lucide="award" class="w-16 h-16 text-brand-orange"></i>
+        </div>
+
+        <div class="z-10 space-y-2">
+          <h2 class="text-3xl font-extrabold text-brand-blue leading-tight">¡Felicitaciones, Científico de Escolaris!</h2>
+          <p class="text-sm md:text-base text-slate-600 max-w-md mx-auto leading-relaxed">
+            Has completado con gran éxito la guía didáctica interactiva de la Lección 20 sobre el <strong>Método Científico</strong>. Has demostrado poseer una curiosidad excepcional.
+          </p>
+        </div>
+
+        <!-- Sello de Acreditación Escolaris -->
+        <div class="z-10 bg-brand-light border-2 border-brand-orange/30 rounded-2xl px-5 py-3 flex items-center gap-3 shadow-md max-w-sm">
+          <div class="bg-brand-orange text-white rounded-lg p-2 font-black text-sm uppercase">
+            Escolaris
+          </div>
+          <div class="text-left">
+            <span class="text-[10px] font-bold text-brand-orange uppercase tracking-wider block">Sello de Logro</span>
+            <span class="text-xs font-extrabold text-brand-blue">Científico Junior de Primaria</span>
+          </div>
+        </div>
+
+        <!-- Botón de Reiniciar todo para volver a estudiar -->
+        <div class="z-10">
+          <button onclick="resetAllLessons()" class="bg-brand-blue hover:bg-brand-blue/90 text-brand-yellow font-bold py-2.5 px-5 rounded-xl text-xs transition-all flex items-center gap-1.5 shadow-md">
+            <i data-lucide="rotate-ccw" class="w-4.5 h-4.5"></i> Volver a estuadiar la lección
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- NAVEGACIÓN LATERAL DIRECTA (Usa flechas flotantes a los costados) -->
+    <!-- Flecha Izquierda -->
+    <button onclick="prevSlide()" id="prev-btn" class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 md:w-12 md:h-12 bg-brand-blue hover:bg-brand-orange text-white rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-110 border border-white z-20 focus:outline-none disabled:opacity-0 disabled:pointer-events-none" disabled>
+      <i data-lucide="chevron-left" class="w-6 h-6 md:w-7 md:h-7"></i>
+    </button>
+    <!-- Flecha Derecha -->
+    <button onclick="nextSlide()" id="next-btn" class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 md:w-12 md:h-12 bg-brand-blue hover:bg-brand-orange text-white rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-110 border border-white z-20 focus:outline-none disabled:opacity-0 disabled:pointer-events-none">
+      <i data-lucide="chevron-right" class="w-6 h-6 md:w-7 md:h-7"></i>
+    </button>
+
+    <!-- FOOTER DE PANTALLA -->
+    <footer class="bg-slate-50 border-t border-slate-100 py-2.5 px-6 flex justify-between items-center text-[11px] text-slate-500 z-10">
+      <span>Colegio Escolaris • Contenido Educativo Digital</span>
+      <span class="font-bold">100% Online e Interactivo</span>
+    </footer>
+
+  </div>
+
+  <!-- SCRIPT DE LÓGICA INTERACTIVA -->
+  <script>
+    // Configuración general de diapositivas
+    let currentSlide = 0;
+    const totalSlides = 12;
+
+    // Inicializar iconos de Lucide
+    lucide.createIcons();
+
+    // Función de Navegación de Diapositivas
+    function updateSlideUI() {
+      // Ocultar todas las diapositivas
+      for (let i = 0; i < totalSlides; i++) {
+        const slide = document.getElementById(`slide-${i}`);
+        if (slide) {
+          slide.classList.remove('slide-active');
+          slide.classList.add('slide-hidden');
+        }
+      }
+
+      // Mostrar diapositiva activa
+      const activeSlide = document.getElementById(`slide-${currentSlide}`);
+      if (activeSlide) {
+        activeSlide.classList.remove('slide-hidden');
+        activeSlide.classList.add('slide-active');
+      }
+
+      // Actualizar número de diapositiva superior
+      document.getElementById('current-slide-num').innerText = currentSlide + 1;
+
+      // Actualizar barra de progreso superior
+      const percentage = ((currentSlide + 1) / totalSlides) * 100;
+      document.getElementById('slide-progress').style.width = `${percentage}%`;
+
+      // Habilitar o deshabilitar flechas laterales
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+
+      if (currentSlide === 0) {
+        prevBtn.disabled = true;
+      } else {
+        prevBtn.disabled = false;
+      }
+
+      if (currentSlide === totalSlides - 1) {
+        nextBtn.disabled = true;
+        // Iniciar confeti si llega a la última pantalla
+        triggerConfetti();
+      } else {
+        nextBtn.disabled = false;
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateSlideUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlideUI();
+      }
+    }
+
+    // Navegar directamente a una diapositiva en concreto (ej. desde botones de inicio)
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        currentSlide = index;
+        updateSlideUI();
+      }
+    }
+
+    // ================= LÓGICA DIAPOSITIVA 3: CONOCIMIENTOS PREVIOS =================
+    function revealPriorKnowledge(boxNum) {
+      const modal = document.getElementById('prior-reveal-modal');
+      const text = document.getElementById('prior-reveal-text');
+      const box1 = document.getElementById('prior-box-1');
+      const box2 = document.getElementById('prior-box-2');
+      const box3 = document.getElementById('prior-box-3');
+
+      let reply = '';
+      
+      // Resetear estados visuales pequeños
+      box1.className = "text-xs text-brand-orange font-bold bg-brand-orange/10 px-2 py-1 rounded-md mt-2";
+      box2.className = "text-xs text-brand-orange font-bold bg-brand-orange/10 px-2 py-1 rounded-md mt-2";
+      box3.className = "text-xs text-brand-orange font-bold bg-brand-orange/10 px-2 py-1 rounded-md mt-2";
+
+      if (boxNum === 1) {
+        reply = "🌱 ¡Por la Clorofila! Las plantas tienen un pigmento verde natural que atrapa la luz del Sol para fabricar sus propios nutrientes.";
+        box1.className = "text-xs text-white font-bold bg-brand-blue px-2 py-1 rounded-md mt-2";
+      } else if (boxNum === 2) {
+        reply = "🥛 ¡Absorción capilar! Las galletas están llenas de micro poros que actúan como pequeños tubos que chupan la leche de inmediato.";
+        box2.className = "text-xs text-white font-bold bg-brand-blue px-2 py-1 rounded-md mt-2";
+      } else if (boxNum === 3) {
+        reply = "🌧️ ¡El Ciclo del Agua! El Sol calienta el agua de la Tierra, se convierte en vapor invisible, sube a la atmósfera, se enfría en nubes y vuelve a caer.";
+        box3.className = "text-xs text-white font-bold bg-brand-blue px-2 py-1 rounded-md mt-2";
+      }
+
+      text.innerHTML = reply;
+      modal.classList.remove('hidden');
+    }
+
+    // ================= LÓGICA DIAPOSITIVA 4: PALABRAS CLAVE =================
+    function selectKeyword(id) {
+      const focusContainer = document.getElementById('keyword-focus');
+      const card1 = document.getElementById('key-card-1');
+      const card2 = document.getElementById('key-card-2');
+      const card3 = document.getElementById('key-card-3');
+
+      // Limpiar bordes activos
+      card1.classList.remove('border-brand-orange', 'bg-brand-orange/5');
+      card2.classList.remove('border-brand-yellow', 'bg-brand-yellow/5');
+      card3.classList.remove('border-brand-blue', 'bg-brand-blue/5');
+
+      if (id === 1) {
+        card1.classList.add('border-brand-orange', 'bg-brand-orange/5');
+        focusContainer.innerHTML = "👁️ <strong>¿Por qué importa?</strong> Sin la observación, los científicos no sabrían qué problemas necesitan ser resueltos en el mundo.";
+      } else if (id === 2) {
+        card2.classList.add('border-brand-yellow', 'bg-brand-yellow/5');
+        focusContainer.innerHTML = "💡 <strong>¿Por qué importa?</strong> Nos permite imaginar respuestas lógicas basadas en lo que sabemos. ¡Es el motor creativo de la ciencia!";
+      } else if (id === 3) {
+        card3.classList.add('border-brand-blue', 'bg-brand-blue/5');
+        focusContainer.innerHTML = "🧪 <strong>¿Por qué importa?</strong> Es la única manera real de comprobar si nuestras ideas y teorías son ciertas. ¡Aquí nos divertimos probando cosas!";
+      }
+    }
+
+    // ================= LÓGICA DIAPOSITIVA 5: CONTENIDO PRINCIPAL =================
+    const stepData = {
+      1: {
+        title: "Paso 1: Observar con Curiosidad",
+        desc: "Todo comienza cuando miramos a nuestro alrededor y prestamos extrema atención a los detalles usando los sentidos. Notamos algo curioso, asombroso o un problema cotidiano que nadie ha resuelto.",
+        icon: "eye",
+        tip: "Dato Pro: ¡Observar no es solo mirar, es analizar científicamente todo un suceso!",
+        colorClass: "brand-orange"
+      },
+      2: {
+        title: "Paso 2: Hacer la Gran Pregunta",
+        desc: "Una vez observado el fenómeno, el científico se formula una pregunta clara y concisa: ¿Por qué ocurre? ¿Cómo podemos solucionarlo? ¿Qué pasaría si cambiamos una regla?",
+        icon: "help-circle",
+        tip: "Dato Pro: Una gran pregunta bien hecha representa la mitad de la solución del misterio.",
+        colorClass: "brand-yellow"
+      },
+      3: {
+        title: "Paso 3: Proponer una Hipótesis",
+        desc: "Es hora de imaginar explicaciones lógicas. La hipótesis es tu predicción educada o respuesta provisional del misterio. No pasa nada si se comprueba que es incorrecta más tarde.",
+        icon: "lightbulb",
+        tip: "Dato Pro: Una hipótesis sólida siempre debe poder comprobarse mediante pruebas.",
+        colorClass: "brand-orange"
+      },
+      4: {
+        title: "Paso 4: Realizar el Experimento",
+        desc: "¡Manos a la obra! Aquí planeas y haces pruebas divertidas y seguras para medir qué pasa si alteras las variables. Registras cada detalle en tu cuaderno científico.",
+        icon: "flask-conical",
+        tip: "Dato Pro: Repetir las pruebas es clave para que los datos sean 100% seguros.",
+        colorClass: "brand-blue"
+      },
+      5: {
+        title: "Paso 5: Analizar y Concluir",
+        desc: "Finalmente, miras tus notas de laboratorio y decides si las pruebas demostraron que tu hipótesis era cierta o falsa. Compartes tus descubrimientos con la humanidad entera.",
+        icon: "clipboard-check",
+        tip: "Dato Pro: ¡Incluso si tu hipótesis falló, has aprendido algo nuevo que ayuda al mundo!",
+        colorClass: "brand-blue"
+      }
+    };
+
+    function showStepInfo(stepNum) {
+      const data = stepData[stepNum];
+      document.getElementById('step-title').innerText = data.title;
+      document.getElementById('step-desc').innerText = data.desc;
+      document.getElementById('step-tip').innerText = data.tip;
+      
+      // Actualizar icono de Lucide
+      const iconEl = document.getElementById('step-icon');
+      iconEl.setAttribute('data-lucide', data.icon);
+      lucide.createIcons();
+
+      // Resetear bordes y colores de botones
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById(`step-btn-${i}`);
+        const span = btn.querySelector('span:first-child');
+        
+        btn.className = "flex-1 md:flex-none flex items-center justify-center md:justify-start gap-2.5 px-4 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-brand-blue font-semibold transition-all text-sm shadow-sm";
+        span.className = "w-6 h-6 rounded-full bg-slate-200 text-brand-blue flex items-center justify-center text-xs";
+      }
+
+      // Estilo activo para el botón pulsado
+      const activeBtn = document.getElementById(`step-btn-${stepNum}`);
+      const activeSpan = activeBtn.querySelector('span:first-child');
+      activeBtn.className = "flex-1 md:flex-none flex items-center justify-center md:justify-start gap-2.5 px-4 py-2.5 rounded-xl border-2 border-brand-orange bg-brand-orange text-white font-bold transition-all text-sm shadow-sm";
+      activeSpan.className = "w-6 h-6 rounded-full bg-white text-brand-orange flex items-center justify-center text-xs";
+    }
+
+    // ================= LÓGICA DIAPOSITIVA 6: EXPLORACIÓN VISUAL =================
+    const labItems = {
+      planta: {
+        title: "🌱 1. La Planta de Prueba",
+        desc: "Representa el sujeto de estudio dentro del experimento. En la ciencia, llamamos variables a los factores físicos que cambiamos (como la luz o la cantidad de agua) para comparar resultados de forma rigurosa."
+      },
+      microscopio: {
+        title: "🔬 2. El Microscopio de Observación",
+        desc: "Amplifica tus sentidos de manera asombrosa. Permite analizar microorganismos, tejidos foliares o reacciones celulares que son totalmente invisibles a simple vista."
+      },
+      cuaderno: {
+        title: "📝 3. El Cuaderno de Datos",
+        desc: "¡La herramienta clave del éxito! Un científico responsable anota absolutamente todo: medidas, fechas, colores y fallas de manera honesta para poder realizar conclusiones válidas y replicables."
+      }
+    };
+
+    function exploreLabItem(itemKey) {
+      const data = labItems[itemKey];
+      document.getElementById('explore-title').innerHTML = data.title;
+      document.getElementById('explore-desc').innerText = data.desc;
+    }
+
+    // ================= LÓGICA DIAPOSITIVA 7: RETO DE COMPRENSIÓN =================
+    function checkComprehensionAnswer(ans) {
+      const feedback = document.getElementById('comp-feedback');
+      const btnA = document.getElementById('comp-btn-A');
+      const btnB = document.getElementById('comp-btn-B');
+      const btnC = document.getElementById('comp-btn-C');
+
+      // Limpiar clases de botones
+      btnA.className = "bg-white border-2 border-slate-200 p-3 rounded-xl font-bold text-xs md:text-sm text-brand-blue transition-all text-center focus:outline-none";
+      btnB.className = "bg-white border-2 border-slate-200 p-3 rounded-xl font-bold text-xs md:text-sm text-brand-blue transition-all text-center focus:outline-none";
+      btnC.className = "bg-white border-2 border-slate-200 p-3 rounded-xl font-bold text-xs md:text-sm text-brand-blue transition-all text-center focus:outline-none";
+
+      feedback.classList.remove('hidden');
+
+      if (ans === 'B') {
+        // Respuesta Correcta
+        btnB.className = "bg-green-100 border-2 border-green-500 p-3 rounded-xl font-bold text-xs md:text-sm text-green-700 transition-all text-center focus:outline-none";
+        feedback.innerHTML = "🎉 ¡Excelente! Observar es usar tus sentidos para notar algo curioso o misterioso en el entorno. Sofía notó el cambio de tamaño usando sus ojos.";
+        feedback.className = "max-w-xl mx-auto rounded-xl p-3 text-center text-xs font-bold shadow-sm transition-all border border-green-400 bg-green-50 text-green-800";
+      } else {
+        // Respuesta Incorrecta
+        const activeBtn = (ans === 'A') ? btnA : btnC;
+        activeBtn.className = "bg-red-100 border-2 border-brand-red p-3 rounded-xl font-bold text-xs md:text-sm text-brand-red transition-all text-center focus:outline-none";
+        
+        let message = '';
+        if (ans === 'A') {
+          message = "❌ ¡Casi lo logras! Pero la experimentación requiere hacer pruebas activas (como calentar o enfriar globos intencionalmente). Sofía solo está mirando el suceso.";
+        } else {
+          message = "❌ ¡Inténtalo de nuevo! La conclusión es el final del camino científico, cuando analizas los datos para dictaminar si tienes razón. Sofía recién empieza a observar.";
+        }
+
+        feedback.innerHTML = `${message} <br><button onclick="retryComprehension()" class="mt-2 bg-brand-orange hover:bg-brand-orange/90 text-white font-bold py-1 px-3 rounded-lg text-[10px] uppercase tracking-wide">Intentar de Nuevo</button>`;
+        feedback.className = "max-w-xl mx-auto rounded-xl p-3 text-center text-xs font-bold shadow-sm transition-all border border-brand-red/30 bg-red-50 text-brand-red";
+      }
+    }
+
+    function retryComprehension() {
+      const feedback = document.getElementById('comp-feedback');
+      feedback.classList.add('hidden');
+      
+      const btnA = document.getElementById('comp-btn-A');
+      const btnB = document.getElementById('comp-btn-B');
+      const btnC = document.getElementById('comp-btn-C');
+
+      btnA.className = "bg-white border-2 border-slate-200 p-3 rounded-xl font-bold text-xs md:text-sm text-brand-blue transition-all text-center focus:outline-none hover:bg-slate-50";
+      btnB.className = "bg-white border-2 border-slate-200 p-3 rounded-xl font-bold text-xs md:text-sm text-brand-blue transition-all text-center focus:outline-none hover:bg-slate-50";
+      btnC.className = "bg-white border-2 border-slate-200 p-3 rounded-xl font-bold text-xs md:text-sm text-brand-blue transition-all text-center focus:outline-none hover:bg-slate-50";
+    }
+
+    // ================= LÓGICA DIAPOSITIVA 8: JUEGO EDUCATIVO (ORDENAR PASOS) =================
+    const correctOrder = ["Observación", "Pregunta", "Hipótesis", "Experimento", "Conclusión"];
+    let studentOrder = [];
+
+    function playOrderingGame(stepName) {
+      const feedback = document.getElementById('ordering-game-feedback');
+      const itemBtn = document.getElementById(`order-game-item-${stepName}`);
+
+      // Comprobar si ya se seleccionó
+      if (studentOrder.includes(stepName)) return;
+
+      // Evaluar si es el siguiente en el orden correcto
+      const currentTarget = correctOrder[studentOrder.length];
+
+      if (stepName === currentTarget) {
+        studentOrder.push(stepName);
+        itemBtn.className = "bg-green-100 border-2 border-green-500 text-green-700 font-bold px-3 py-1.5 rounded-xl text-xs md:text-sm transition-all shadow-sm opacity-50 cursor-not-allowed";
+        
+        // Actualizar visualizador de secuencia
+        renderStudentSequence();
+
+        // Verificar si completó el juego
+        if (studentOrder.length === correctOrder.length) {
+          feedback.classList.remove('hidden');
+          feedback.innerHTML = "🌟 ¡Fabuloso! Eres un científico sumamente organizado. Has colocado cada fase en el orden perfecto. ¡Has desbloqueado el siguiente nivel!";
+          feedback.className = "text-center text-xs font-bold p-2.5 rounded-xl max-w-lg mx-auto border transition-all border-green-400 bg-green-50 text-green-800";
+        }
+      } else {
+        // Error de secuencia
+        feedback.classList.remove('hidden');
+        feedback.innerHTML = `❌ El paso <strong>"${stepName}"</strong> no corresponde al orden lógico número ${studentOrder.length + 1}. <br>¡No te preocupes! Presiona reiniciar para volver a ordenarlo.`;
+        feedback.className = "text-center text-xs font-bold p-2.5 rounded-xl max-w-lg mx-auto border transition-all border-brand-red/30 bg-red-50 text-brand-red";
+      }
+    }
+
+    function renderStudentSequence() {
+      const container = document.getElementById('student-sequence-container');
+      if (studentOrder.length === 0) {
+        container.innerHTML = `<span class="text-slate-400 italic">¡Presiona los botones de arriba para ordenar!</span>`;
+        return;
+      }
+
+      container.innerHTML = studentOrder.map((step, index) => {
+        return `
+          <span class="flex items-center gap-1 bg-brand-blue text-white px-2.5 py-1 rounded-lg text-xs">
+            <span class="bg-brand-yellow text-brand-blue rounded-full w-4 h-4 flex items-center justify-center text-[10px]">${index + 1}</span>
+            ${step}
+          </span>
+        `;
+      }).join(' <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-orange"></i> ');
+      lucide.createIcons();
+    }
+
+    function resetOrderingGame() {
+      studentOrder = [];
+      const feedback = document.getElementById('ordering-game-feedback');
+      feedback.classList.add('hidden');
+
+      // Restaurar estilos de botones
+      const allSteps = ["Experimento", "Pregunta", "Conclusión", "Observación", "Hipótesis"];
+      allSteps.forEach(step => {
+        const btn = document.getElementById(`order-game-item-${step}`);
+        if (btn) {
+          btn.className = "bg-white border-2 border-brand-blue/20 hover:border-brand-orange text-brand-blue font-bold px-3 py-1.5 rounded-xl text-xs md:text-sm transition-all shadow-sm focus:outline-none";
+        }
+      });
+
+      renderStudentSequence();
+    }
+
+    // ================= LÓGICA DIAPOSITIVA 9: APLICACIÓN PRÁCTICA =================
+    function checkPracticalAnswer(optionId) {
+      const feedback = document.getElementById('practical-feedback');
+      const btn1 = document.getElementById('practical-btn-1');
+      const btn2 = document.getElementById('practical-btn-2');
+
+      // Limpiar estilos previos
+      btn1.className = "bg-white hover:bg-slate-50 border-2 border-slate-200 p-3 rounded-xl text-xs md:text-sm font-bold text-slate-700 transition-all text-left flex items-start gap-2 focus:outline-none";
+      btn2.className = "bg-white hover:bg-slate-50 border-2 border-slate-200 p-3 rounded-xl text-xs md:text-sm font-bold text-slate-700 transition-all text-left flex items-start gap-2 focus:outline-none";
+
+      feedback.classList.remove('hidden');
+
+      if (optionId === 2) {
+        // Correcta
+        btn2.className = "bg-green-100 border-2 border-green-500 p-3 rounded-xl text-xs md:text-sm font-bold text-green-800 transition-all text-left flex items-start gap-2 focus:outline-none";
+        feedback.innerHTML = "🪴 ¡Brillante! La falta de luz solar es una hipótesis comprobable. Ambos helechos reciben la misma agua, por lo que la ubicación y la luz son la gran diferencia a experimentar.";
+        feedback.className = "max-w-xl mx-auto rounded-xl p-3 text-center text-xs font-semibold shadow-sm transition-all border border-green-400 bg-green-50 text-green-800";
+      } else {
+        // Incorrecta
+        btn1.className = "bg-red-100 border-2 border-brand-red p-3 rounded-xl text-xs md:text-sm font-bold text-brand-red transition-all text-left flex items-start gap-2 focus:outline-none";
+        feedback.innerHTML = "❌ ¡Casi! Cantar canciones es un gesto tierno, pero no influye biológicamente en la salud de un helecho de la forma en que lo hace la luz del Sol. ¡Reintenta pulsando la otra opción!";
+        feedback.className = "max-w-xl mx-auto rounded-xl p-3 text-center text-xs font-semibold shadow-sm transition-all border border-brand-red/30 bg-red-50 text-brand-red";
+      }
+    }
+
+    // ================= LÓGICA DIAPOSITIVA 10: REPASO FINAL (QUIZ) =================
+    const quizQuestions = [
+      {
+        question: "¿Qué hacemos cuando planteamos una hipótesis en clase?",
+        options: [
+          { text: "Hacemos una pregunta difícil", correct: false },
+          { text: "Proponemos una respuesta lógica para investigar", correct: true },
+          { text: "Escribimos las conclusiones definitivas", correct: false },
+          { text: "Compramos herramientas de laboratorio", correct: false }
+        ]
+      },
+      {
+        question: "Si queremos verificar si nuestra hipótesis es correcta o incorrecta, ¿qué debemos hacer?",
+        options: [
+          { text: "Olvidar el tema", correct: false },
+          { text: "Preguntar a un compañero al azar", correct: false },
+          { text: "Realizar un experimento controlado", correct: true },
+          { text: "Inventar nuevos datos en el cuaderno", correct: false }
+        ]
+      },
+      {
+        question: "¿Qué hace un científico cuando descubre que su hipótesis era totalmente incorrecta?",
+        options: [
+          { text: "Se rinde y no vuelve a estudiar", correct: false },
+          { text: "Oculta los datos de sus notas", correct: false },
+          { text: "Aprende del error y diseña una nueva hipótesis", correct: true },
+          { text: "Se enoja con su equipo", correct: false }
+        ]
+      }
+    ];
+
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+
+    function renderQuizQuestion() {
+      const qData = quizQuestions[currentQuizIndex];
+      document.getElementById('quiz-question-num').innerText = `Pregunta ${currentQuizIndex + 1} de ${quizQuestions.length}`;
+      document.getElementById('quiz-question-text').innerText = qData.question;
+
+      const optionsContainer = document.getElementById('quiz-options-container');
+      optionsContainer.innerHTML = '';
+
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.add('hidden');
+
+      qData.options.forEach((opt, idx) => {
+        const letter = String.fromCharCode(65 + idx); // A, B, C, D
+        const btn = document.createElement('button');
+        btn.onclick = () => submitQuizAnswer(opt.correct, btn);
+        btn.className = "bg-white hover:bg-slate-50 border-2 border-slate-200 p-2.5 rounded-xl text-xs font-bold text-slate-700 text-left flex items-center gap-2 focus:outline-none transition-all";
+        btn.innerHTML = `
+          <span class="bg-brand-blue/10 text-brand-blue font-bold w-5 h-5 rounded-full flex items-center justify-center text-[10px] flex-shrink-0">${letter}</span>
+          <span>${opt.text}</span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function submitQuizAnswer(isCorrect, element) {
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.remove('hidden');
+
+      // Desactivar otros clics de opciones momentáneamente
+      const buttons = document.getElementById('quiz-options-container').querySelectorAll('button');
+      buttons.forEach(btn => btn.disabled = true);
+
+      if (isCorrect) {
+        element.className = "bg-green-100 border-2 border-green-500 p-2.5 rounded-xl text-xs font-bold text-green-800 text-left flex items-center gap-2 focus:outline-none transition-all";
+        feedback.innerHTML = "🟢 ¡Correcto! Excelente deducción científica.";
+        feedback.className = "text-center text-xs font-bold p-2.5 rounded-xl max-w-lg mx-auto border border-green-400 bg-green-50 text-green-800 transition-all";
+        quizScore++;
+      } else {
+        element.className = "bg-red-100 border-2 border-brand-red p-2.5 rounded-xl text-xs font-bold text-brand-red text-left flex items-center gap-2 focus:outline-none transition-all";
+        feedback.innerHTML = "❌ Respuesta incorrecta. ¡Analiza bien el concepto de investigación!";
+        feedback.className = "text-center text-xs font-bold p-2.5 rounded-xl max-w-lg mx-auto border border-brand-red/30 bg-red-50 text-brand-red transition-all";
+      }
+
+      // Esperar brevemente para pasar a la siguiente pregunta
+      setTimeout(() => {
+        currentQuizIndex++;
+        if (currentQuizIndex < quizQuestions.length) {
+          renderQuizQuestion();
+        } else {
+          showQuizResults();
+        }
+      }, 2000);
+    }
+
+    function showQuizResults() {
+      const qText = document.getElementById('quiz-question-text');
+      const container = document.getElementById('quiz-options-container');
+      const feedback = document.getElementById('quiz-feedback');
+      document.getElementById('quiz-question-num').innerText = "Resultados del Repaso";
+
+      container.innerHTML = '';
+      feedback.classList.add('hidden');
+
+      if (quizScore === quizQuestions.length) {
+        qText.innerText = `¡Puntaje perfecto de Científico! 🌟`;
+        container.innerHTML = `
+          <div class="col-span-1 sm:col-span-2 text-center p-4 bg-green-50 border-2 border-green-400 rounded-2xl">
+            <p class="font-extrabold text-green-800 text-sm">¡Has obtenido ${quizScore} de ${quizQuestions.length} puntos posibles!</p>
+            <p class="text-xs text-green-700 mt-1 leading-relaxed">Dominas por completo todos los pasos fundamentales de la metodología científica escolar.</p>
+          </div>
+        `;
+      } else {
+        qText.innerText = `Has obtenido ${quizScore} de ${quizQuestions.length} puntos.`;
+        container.innerHTML = `
+          <div class="col-span-1 sm:col-span-2 text-center p-4 bg-brand-light border-2 border-brand-orange/30 rounded-2xl flex flex-col items-center justify-center gap-3">
+            <p class="font-bold text-brand-blue text-xs md:text-sm">¡Te recomendamos repasar los pasos del método científico una vez más para sacar el puntaje ideal!</p>
+            <button onclick="restartQuiz()" class="bg-brand-orange hover:bg-brand-orange/90 text-white font-bold py-1.5 px-4 rounded-xl text-xs transition-all shadow-md flex items-center gap-1.5">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Intentar de nuevo el Quiz
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+      }
+    }
+
+    function restartQuiz() {
+      currentQuizIndex = 0;
+      quizScore = 0;
+      renderQuizQuestion();
+    }
+
+    // Inicializar el quiz la primera vez
+    renderQuizQuestion();
+
+    // ================= LÓGICA DIAPOSITIVA 11: METACOGNICIÓN =================
+    function toggleReflection(cardId) {
+      const text1 = document.getElementById('meta-text-1');
+      const text2 = document.getElementById('meta-text-2');
+      const card1 = document.getElementById('meta-card-1');
+      const card2 = document.getElementById('meta-card-2');
+
+      if (cardId === 1) {
+        text1.innerHTML = "💡 <em>Consejo Escolaris:</em> Hoy aprendiste que el método científico es un escudo contra las noticias falsas y te enseña a verificar con pruebas reales.";
+        card1.classList.add('border-brand-orange', 'bg-brand-orange/5');
+      } else if (cardId === 2) {
+        text2.innerHTML = "🪴 <em>Sugerencia Práctica:</em> ¡En casa! Puedes investigar científicamente por qué algunos alimentos se descomponen más rápido fuera de la nevera.";
+        card2.classList.add('border-brand-yellow', 'bg-brand-yellow/5');
+      }
+    }
+
+    // ================= CELEBRACIÓN CON CONFETI DIGITAL (Última pantalla) =================
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = canvas.parentElement.clientHeight;
+
+      let particles = [];
+      const colors = ['#db6015', '#f7be00', '#244b5a', '#993921'];
+
+      for (let i = 0; i < 60; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          r: Math.random() * 4 + 2,
+          d: Math.random() * canvas.height,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          tilt: Math.random() * 10 - 5,
+          tiltAngleIncremental: Math.random() * 0.07 + 0.02,
+          tiltAngle: 0
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        particles.forEach((p, index) => {
+          p.tiltAngle += p.tiltAngleIncremental;
+          p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+          p.x += Math.sin(p.tiltAngle);
+          p.tilt = Math.sin(p.tiltAngle - index / 3) * 15;
+
+          ctx.beginPath();
+          ctx.lineWidth = p.r;
+          ctx.strokeStyle = p.color;
+          ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+          ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+          ctx.stroke();
+
+          // Retornar al inicio superior si sale del canvas
+          if (p.y > canvas.height) {
+            particles[index] = {
+              x: Math.random() * canvas.width,
+              y: -10,
+              r: p.r,
+              d: p.d,
+              color: p.color,
+              tilt: p.tilt,
+              tiltAngleIncremental: p.tiltAngleIncremental,
+              tiltAngle: p.tiltAngle
+            };
+          }
+        });
+      }
+
+      let confettiInterval = setInterval(draw, 24);
+
+      // Limpiar animación después de un tiempo prudente para liberar rendimiento
+      setTimeout(() => {
+        clearInterval(confettiInterval);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }, 7000);
+    }
+
+    // Reiniciar toda la lección de cero
+    function resetAllLessons() {
+      currentSlide = 0;
+      currentQuizIndex = 0;
+      quizScore = 0;
+      studentOrder = [];
+      
+      // Limpiar modales y estados
+      document.getElementById('prior-reveal-modal').classList.add('hidden');
+      resetOrderingGame();
+      retryComprehension();
+      restartQuiz();
+      
+      // Restaurar tarjetas de metacognición
+      document.getElementById('meta-text-1').innerText = "¡Haz clic para ver el consejo de estudio!";
+      document.getElementById('meta-text-2').innerText = "¡Haz clic para ver la sugerencia práctica!";
+      document.getElementById('meta-card-1').className = "cursor-pointer bg-white hover:bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 text-center transition-all shadow-sm flex flex-col justify-between h-36";
+      document.getElementById('meta-card-2').className = "cursor-pointer bg-white hover:bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 text-center transition-all shadow-sm flex flex-col justify-between h-36";
+
+      updateSlideUI();
+    }
+
+    // InicializarUI al arrancar
+    updateSlideUI();
+  </script>
+</body>
+</html>
